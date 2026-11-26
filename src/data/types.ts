@@ -28,6 +28,7 @@ export type ExperienceItem = {
 export type ProjectSummary = {
   slug: string;
   title: string;
+  context: string;
   subtitle: string;
   tags: string[];
   cover: string;
@@ -51,7 +52,7 @@ export type ProjectDetail = ProjectSummary & {
   overview: string;
   background: string[];
   challenges: { title: string; detail: string }[];
-  metrics: { label: string; value: string }[];
+  metrics: { label: string; value: string; previous?: string }[];
   architecture?: { label: string; nodes: string[]; note?: string }[];
   business?: BusinessLanding;
   gallery?: { src: string; caption: string }[];

@@ -30,7 +30,7 @@ function writePosition(pathname: string, scrollY: number) {
  * 必须放在路由过渡动画的子节点内，页面挂载后才定位，避免先闪过顶部再跳到中间。
  */
 export function ScrollRestoration({ pathname }: ScrollRestorationProps) {
-  const { pathname: activePathname } = useLocation();
+  const { pathname: activePathname, hash } = useLocation();
   const isActive = activePathname === pathname;
   const isActiveRef = useRef(isActive);
 
@@ -42,6 +42,17 @@ export function ScrollRestoration({ pathname }: ScrollRestorationProps) {
   useLayoutEffect(() => {
     window.scrollTo(0, readPosition(pathname));
   }, [pathname]);
+
+  useLayoutEffect(() => {
+    if (!isActive || !hash) return;
+    if (hash === "#top") {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const section = document.getElementById(hash.slice(1));
+    section?.focus({ preventScroll: true });
+    section?.scrollIntoView();
+  }, [hash, isActive, pathname]);
 
   useEffect(() => {
     let mounted = true;

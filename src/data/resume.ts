@@ -3,7 +3,7 @@ import type { CapabilityDimension, ExperienceItem, Profile, SkillGroup } from ".
 export const profile: Profile = {
   name: "郑宇韬",
   role: "前端工程师",
-  tagline: "以 React 为主线的前端开发，技术、沟通与业务落地并重，能把需求稳定推进到上线。",
+  tagline: "以 React 和 TypeScript 为主的前端开发，做过 GIS 数据工作台、企业流程系统和 Android 应用。",
   gender: "男",
   birth: "2004-11",
   city: "浙江省金华市",
@@ -20,8 +20,8 @@ export const skillGroups: SkillGroup[] = [
     items: ["React", "TypeScript", "Vue3", "Vite", "Ant Design", "Tailwind"],
   },
   {
-    title: "移动 & 全栈",
-    items: ["Java", "Android（MVVM、Room）", "Node.js", "REST", "WebSocket"],
+    title: "工程化与接口",
+    items: ["npm workspaces", "Axios", "REST", "SSE", "ETag", "oxlint", "Prettier"],
   },
   {
     title: "AI 工具",
@@ -35,8 +35,8 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "GIS（了解）",
-    items: ["OpenLayers", "CesiumJS", "Leaflet"],
+    title: "GIS 与 Android",
+    items: ["OpenLayers", "MVT", "Java", "Android（MVVM、Room）", "JUnit"],
   },
 ];
 
@@ -45,7 +45,7 @@ export const capabilityDimensions: CapabilityDimension[] = [
     title: "技术能力",
     summary: "以 React 为主线，能独立完成从数据库设计到前端交付的全流程；持续跟进 AI 与新工具。",
     evidence: [
-      "3 个 React 子应用的可拆卸架构，独立构建、独立部署、同源接入。",
+      "参与 GIS、海洋信息两个业务子应用的独立构建与同源接入。",
       "OKR 任务模块从数据库表设计到前后端开发全流程落地。",
       "OCR、语音与大模型三类外部服务的集成与降级处理。",
       "持续使用 Dify、Claude Code、Codex、Trae，并本地部署大模型与开源 AI 项目。",
@@ -91,10 +91,9 @@ export const experiences: ExperienceItem[] = [
     role: "前端开发实习",
     stack: "React 19 · TypeScript · Ant Design · Vite · npm workspaces",
     bullets: [
-      "主导 3 个 React 子应用的可拆卸架构：基于 npm workspaces 独立构建与部署，开发态用 Vite /apps/<name> 反向代理打通主平台联调，生产态按路径交由 Nginx 托管，实现同源同标签页接入。",
-      "实现跨应用路由级 Token 校验：路由变化即校验 token，失效 / 401 时清理会话并跳转登录；封装统一 HTTP 客户端，统一 Bearer 注入、业务码失败抛出、错误归一化与全局提示。",
-      "推进组件化 / 模板化：沉淀 SearchTable、文件元数据列表、导入记录、回收站等模块，统一筛选、分页、列宽拖拽、操作列、pending 状态；页面 / 组件 / 请求 / 服务分层，降低子应用耦合。",
-      "技术栈：React 19 + TypeScript + Ant Design + OpenLayers + Vite；参与数据集 / 文件组管理、矢量制图与 WMS / WMTS / TMS 服务发布模块开发。",
+      "参与 GIS、海洋信息两个子应用的独立构建与同源接入，使用 npm workspaces 和 Vite 路径代理。",
+      "实现路由级 Token 校验与失效回跳，封装 Axios 请求与错误处理，并复用 SearchTable 组件。",
+      "参与数据与文件组管理、分片导入、OpenLayers 制图、SSE 进度和影像、地形瓦片发布。",
     ],
   },
   {
@@ -102,22 +101,20 @@ export const experiences: ExperienceItem[] = [
     org: "浙江辉驿网络科技有限公司",
     role: "信息部实习生",
     bullets: [
-      "独立设计并开发 OKR 系统「任务」模块，覆盖数据库表设计到前后端全流程，上线后形成「目标-关键结果-任务」管理闭环。",
-      "作为开发成员参与无线项目信息化系统建设，累计贡献 3000+ 行代码；独立开发 15 张业务报表与表单，支撑业务、工勘、仓管及管理层的日常使用与数据决策。",
-      "设计多功能状态总览页：宏观统计 10+ 关键节点项目数量，支持报表 / 企微卡片多入口跳转详情页，直观展示超时、出错节点及原因，提升问题定位效率。",
-      "重制 ERP 订单录入页，商务订单效率提升 70%，获公司奖金肯定。",
-      "基于七巧低代码平台与 Dify 搭建智能审计系统：低代码搭建审计任务管理与数据填报前端，Dify 编排「数据清洗→规则匹配→异常检测→报告生成」流水线，千条数据审计从 4 小时降至 15 分钟、异常发现率提升 35%，落地财务、采购等多个部门。",
+      "独立完成 OKR 任务模块的表结构与前后端开发。重制 ERP 订单录入页，商务订单处理效率提升 70%。",
+      "交付 15 张业务报表与表单，以状态总览页追踪 10+ 个关键节点，支持查看超时与出错原因。",
+      "用七巧低代码和 Dify 搭建智能审计系统，千条数据审计由 4 小时降至 15 分钟，异常发现率提升 35%。",
     ],
   },
   {
     period: "2026.03~2026.07",
     org: "像素生活（Pixel Life）",
-    role: "全栈项目",
+    role: "Android 客户端开发（课程设计）",
     stack: "Java · MVVM · Room · LiveData · Navigation Component · ViewBinding · RecyclerView",
     bullets: [
       "Android 本地库存管理与保质期提醒应用，含库存管理、智能采购、设置三个模块。",
-      "集成百度 OCR 拍照识别保质期、百度语音识别录入、DeepSeek AI 生成购物清单，Canvas 自绘柱状图 / 折线图展示消耗趋势；AlarmManager 实现应用未打开也能准时发送过期提醒。",
-      "技术栈：Java + MVVM（Fragment→ViewModel→Repository→DAO）+ Room（5 张表、6 次版本迁移）+ LiveData / 线程池 + Navigation Component + ViewBinding + RecyclerView + HTTPURLConnection。",
+      "集成百度 OCR、百度语音与 DeepSeek，支持拍照识别保质期、语音批量录入和菜谱采购清单，并用 Canvas 展示消耗趋势。",
+      "用 Room 管理 5 张本地表，数据库版本为 6，注册 3 段显式迁移。通过 AlarmManager 调度后台提醒，开机后重建未发送的提醒。",
     ],
   },
 ];

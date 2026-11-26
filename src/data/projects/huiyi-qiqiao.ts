@@ -2,12 +2,13 @@ import type { ProjectDetail } from "../types";
 
 export const huiyiQiqiao: ProjectDetail = {
   slug: "huiyi-qiqiao",
-  title: "辉驿网络 · 七巧低代码平台",
-  subtitle: "全栈交付：智能审计系统（七巧 + Dify）、ERP 订单页重制、OKR 任务模块",
+  title: "辉驿网络 · 智能审计",
+  context: "企业信息化 / 信息部实习",
+  subtitle: "七巧低代码与 Dify 工作流，另交付 ERP 订单页与 OKR 任务模块。",
   tags: ["七巧低代码", "Dify", "审计规则引擎", "ERP", "OKR", "全栈"],
   cover: "",
   overview:
-    "在同一套七巧低代码平台上完成多个业务系统的全栈交付：用低代码搭建审计任务管理与数据填报前端并集成 Dify 工作流，重制 ERP 订单录入页，并独立开发 OKR「任务」模块。",
+    "在辉驿网络实习期间，使用七巧低代码和 Dify 搭建智能审计系统，重制 ERP 订单录入页，独立开发 OKR「任务」模块，并参与无线项目信息化建设。",
   background: [
     "审计、订单、目标管理等业务系统存在大量重复的表单与流程搭建工作，常规开发方式交付周期长。",
     "审计场景数据量大、规则多变，人工核查耗时且覆盖率有限，费用超标、三单匹配等场景难以规模化自动核查。",
@@ -28,12 +29,16 @@ export const huiyiQiqiao: ProjectDetail = {
       detail:
         "独立设计并开发 OKR 系统的「任务」模块，覆盖数据库表设计到前后端全流程，实现关键结果下任务的创建、分配与追踪，上线后形成「目标-关键结果-任务」管理闭环。",
     },
+    {
+      title: "无线项目报表与流程追踪",
+      detail:
+        "独立交付 15 张业务报表与表单。流程总览统计 10+ 个关键节点，支持从报表与企微卡片进入详情，查看超时、出错状态及原因。",
+    },
   ],
   metrics: [
-    { label: "审计耗时（千条数据）", value: "15 分钟" },
+    { label: "审计耗时（千条数据）", value: "15 分钟", previous: "4 小时" },
     { label: "异常发现率", value: "+35%" },
     { label: "商务订单效率", value: "+70%" },
-    { label: "落地范围", value: "财务 / 采购等多部门" },
   ],
   architecture: [
     { label: "低代码前端", nodes: ["七巧低代码", "审计任务管理", "数据填报"] },
@@ -44,10 +49,9 @@ export const huiyiQiqiao: ProjectDetail = {
     },
     { label: "集成方式", nodes: ["API 集成 Dify 工作流"] },
     { label: "规则引擎", nodes: ["自然语言配置规则", "费用超标 / 三单匹配"] },
-    { label: "同平台交付", nodes: ["ERP 订单页重制", "OKR 任务模块"], note: "基于同一套七巧低代码平台" },
   ],
   business: {
-    caseLabel: "客户落地案例 / CASE",
+    caseLabel: "财务与采购审计",
     scenarios: [
       {
         title: "财务 / 采购合规审计",
@@ -74,9 +78,7 @@ export const huiyiQiqiao: ProjectDetail = {
     deliveryStandards: [
       "规则确认：按客户制度梳理规则清单与优先级，明确误报处理口径。",
       "样本验证：上线前用客户真实样本跑通，输出准确率与漏检说明。",
-      "权限留痕：审计任务、规则变更与结果导出均记录操作人与时间。",
-      "验收抽样：按部门与场景抽样复核，异常结果可追溯到原始单据。",
-      "培训交接：为财务、采购管理员提供规则配置与结果解读培训。",
+      "按部门与场景抽样，比较规则识别结果与人工复核。",
     ],
   },
 };

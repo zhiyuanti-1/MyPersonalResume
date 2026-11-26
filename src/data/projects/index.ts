@@ -1,4 +1,4 @@
-import type { ProjectDetail, ProjectSummary } from "../types";
+import type { ProjectDetail } from "../types";
 import { huiyiQiqiao } from "./huiyi-qiqiao";
 import { pixelLife } from "./pixel-life";
 import { zhongkeXingtu } from "./zhongke-xingtu";
@@ -9,4 +9,4 @@ export const projectsBySlug: Record<string, ProjectDetail> = {
   "pixel-life": pixelLife,
 };
 
-export const projectSummaries: ProjectSummary[] = [zhongkeXingtu, huiyiQiqiao, pixelLife];
+export const projectSummaries = [zhongkeXingtu, huiyiQiqiao, pixelLife];
