@@ -8,6 +8,7 @@ export function SiteHeader() {
         <Link className="site-wordmark" to="/#top">{profile.name}</Link>
         <span className="site-header__rule" aria-hidden="true" />
         <nav aria-label="主导航">
+          <Link to="/#capabilities">能力</Link>
           <Link to="/#projects">项目</Link>
           <Link to="/#experience">经历</Link>
           <Link to="/#contact">联系</Link>

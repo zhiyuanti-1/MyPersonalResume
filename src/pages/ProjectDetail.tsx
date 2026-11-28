@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { SiteHeader } from "../components/SiteHeader";
 import { projectsBySlug } from "../data/projects";
-import { profile } from "../data/resume";
+import { profile, siteTitle } from "../data/resume";
 import { NotFound } from "./NotFound";
 
 const base = import.meta.env.BASE_URL;
@@ -13,7 +13,7 @@ export function ProjectDetail() {
 
   useEffect(() => {
     if (project) document.title = project.title + " · " + profile.name;
-    return () => { document.title = profile.name + " · " + profile.role; };
+    return () => { document.title = siteTitle; };
   }, [project]);
 
   if (!project) return <NotFound />;

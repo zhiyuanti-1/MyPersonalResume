@@ -1,10 +1,10 @@
-# 郑宇韬 · 前端工程师作品集
+# 郑宇韬 · 个人简历与作品集
 
-一个用 React + TypeScript + Vite 构建的静态个人作品集网站，面向前端岗位的 HR 与面试官。含单页滚动首页与 3 个项目详情页，构建产物可直接托管到 GitHub Pages。
+一个用 React + TypeScript + Vite 构建的静态个人作品集网站，面向 AI 产品、实施交付、研发等岗位的招聘者。首页以能力与项目成果为主，包含 3 个项目详情页，可托管到 GitHub Pages。
 
 - 技术栈：React 18、TypeScript、Vite 4.5、Tailwind CSS 3、React Router v6（HashRouter）、Framer Motion
 - 内容单一数据源：`src/data/`，改简历只需改数据文件
-- 静态资源：`public/images/photo.jpg`（证件照）、`public/resume.pdf`（简历下载）
+- 简历下载在 `src/data/resume.ts` 中配置。目前提供通用、前端开发、AI 产品和实施交付四种 PDF，文件均位于 `public/`。
 
 > 本项目是**独立的 npm 工程**，不需要 Node 24、也不需要 pnpm，任意较新的 Node（建议 18+）配 npm 即可。
 

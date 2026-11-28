@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { SiteHeader } from "../components/SiteHeader";
-import { profile } from "../data/resume";
+import { profile, siteTitle } from "../data/resume";
 
 export function NotFound() {
   useEffect(() => {
     document.title = "页面未找到 · " + profile.name;
-    return () => { document.title = profile.name + " · " + profile.role; };
+    return () => { document.title = siteTitle; };
   }, []);
 
   return (

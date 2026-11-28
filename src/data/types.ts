@@ -1,6 +1,6 @@
 export type Profile = {
   name: string;
-  role: string;
+  headline: string;
   tagline: string;
   gender: string;
   birth: string;
@@ -9,7 +9,6 @@ export type Profile = {
   email: string;
   phone: string;
   photo: string;
-  resumeFile: string;
 };
 
 export type SkillGroup = {
@@ -38,7 +37,7 @@ export type CapabilityDimension = {
   title: string;
   summary: string;
   evidence: string[];
-  tags: string[];
+  projectSlug: string;
 };
 
 export type BusinessLanding = {

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ResumeDownload } from "../components/ResumeDownload";
 import { zhongkeXingtu } from "../data/projects/zhongke-xingtu";
 import { profile } from "../data/resume";
 
@@ -11,12 +12,10 @@ export function Hero() {
         <div className="hero__grid">
           <div className="hero__identity">
             <h1 id="hero-title">{profile.name}</h1>
-            <p className="hero__role marked">{profile.role}</p>
-            <p className="hero__intro">以 React 和 TypeScript 为主的前端开发</p>
+            <p className="hero__role marked">{profile.headline}</p>
+            <p className="hero__intro">{profile.tagline}</p>
             <div className="action-row">
-              <a className="action action--primary" href={base + profile.resumeFile} download={profile.name + " - 前端工程师.pdf"}>
-                下载简历 PDF <span aria-hidden="true">↓</span>
-              </a>
+              <ResumeDownload />
               <Link className="action action--text" to="/#projects">
                 查看项目 <span aria-hidden="true">↘</span>
               </Link>
@@ -26,8 +25,8 @@ export function Hero() {
             <img
               src={base + profile.photo}
               alt={profile.name + "的证件照"}
-              width="1040"
-              height="1512"
+              width="400"
+              height="526"
               fetchPriority="high"
             />
           </div>

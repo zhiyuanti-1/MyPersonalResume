@@ -15,6 +15,11 @@ export const zhongkeXingtu: ProjectDetail = {
   ],
   challenges: [
     {
+      title: "原型设计与设计还原",
+      detail:
+        "关键页面先用 AI 生成原型初稿，再在 Figma 中按业务字段与交互流程调整信息层级和状态；开发阶段按 UI 设计稿还原间距、字号与组件状态，减少来回返工。",
+    },
+    {
       title: "可独立构建的子应用",
       detail:
         "利用 npm workspaces 管理共享组件和请求层。GIS 与海洋信息应用分别构建，开发时由 Vite 路径代理同源接入门户。路由级 Token 校验在明确失效或收到 401 时清理会话并回到登录页。",

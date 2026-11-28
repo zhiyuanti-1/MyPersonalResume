@@ -134,6 +134,64 @@ body {
   color: var(--mint);
 }
 
+.resume-download {
+  position: relative;
+}
+
+.resume-download summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.resume-download summary::-webkit-details-marker {
+  display: none;
+}
+
+.resume-download[open] summary > span {
+  transform: rotate(180deg);
+}
+
+.resume-download__options {
+  position: absolute;
+  z-index: 5;
+  inset: calc(100% + 8px) auto auto 0;
+  width: min(max(100%, 185px), calc(100vw - 2 * var(--gutter)));
+  padding: 4px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ocean);
+}
+
+.resume-download__options li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.resume-download__options a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.resume-download__options a:hover {
+  background: var(--mint-active);
+}
+
+.resume-download__options a:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (max-width: 540px) {
+  .contact .resume-download__options {
+    inset-inline: auto 0;
+  }
+}
+
 .hero {
   --grid-line: #284857;
   background: var(--ocean);
@@ -292,6 +350,75 @@ body {
   }
 }
 
+
+.capabilities {
+  padding-top: clamp(40px, 4.5vw, 70px);
+}
+
+.capabilities__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--muted);
+}
+
+.capability {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(18px, 2.25vw, 34px);
+}
+
+.capability + .capability {
+  border-inline-start: 1px solid var(--rule);
+}
+
+.capability h3 {
+  font-size: clamp(22px, 2.05vw, 31px);
+  line-height: 1.25;
+  font-weight: 820;
+}
+
+.capability p,
+.capability ul {
+  margin-top: 12px;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.65;
+}
+
+.capability p {
+  color: var(--muted);
+}
+
+.capability ul {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 1.2em;
+  list-style: disc;
+}
+
+.capability li::marker {
+  color: var(--muted);
+}
+
+.capability .action {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+@media (max-width: 780px) {
+  .capabilities__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .capability {
+    padding-inline: 0;
+  }
+
+  .capability + .capability {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--rule);
+  }
+}
 
 .projects {
   padding-block: clamp(40px, 4.5vw, 70px) var(--section-space);

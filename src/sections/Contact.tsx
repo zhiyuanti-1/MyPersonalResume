@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ResumeDownload } from "../components/ResumeDownload";
 import { profile } from "../data/resume";
-
-const resume = import.meta.env.BASE_URL + profile.resumeFile;
 
 export function Contact() {
   const [copyStatus, setCopyStatus] = useState("");
@@ -26,9 +25,7 @@ export function Contact() {
               <a className="action action--primary" href={"mailto:" + profile.email}>
                 发送邮件 <span aria-hidden="true">↗</span>
               </a>
-              <a className="action action--text" href={resume} download={profile.name + " - 前端工程师.pdf"}>
-                下载简历 PDF <span aria-hidden="true">↓</span>
-              </a>
+              <ResumeDownload variant="text" />
             </div>
           </div>
           <dl className="contact__methods">
